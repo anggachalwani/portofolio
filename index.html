@@ -1,0 +1,1830 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Achmad Angga Chalwani — Portofolio</title>
+  <!-- Import Font Poppins dari Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      min-height: 100vh;
+      color: #f0f6fc;
+      background:
+        /* Glow biru halus di area belakang foto */
+        radial-gradient(circle at 72% 48%, rgba(56, 189, 248, 0.22) 0%, rgba(14, 165, 233, 0.08) 32%, transparent 62%),
+        /* Glow biru tipis di kiri atas */
+        radial-gradient(circle at 18% 22%, rgba(59, 130, 246, 0.16) 0%, transparent 45%),
+        /* Gradasi utama biru gelap */
+        linear-gradient(135deg, #040b18 0%, #0a2540 50%, #0e3a6e 100%);
+      background-attachment: fixed;
+      overflow-x: hidden;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+    }
+
+    /* Canvas animasi partikel di background */
+    #particles {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* === HEADER / NAVBAR === */
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 10;
+      background: rgba(4, 11, 24, 0.6);
+      border-bottom: 1px solid rgba(147, 197, 253, 0.14);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+
+    .nav-inner {
+      max-width: 1360px;
+      margin: 0 auto;
+      padding: 16px 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .brand {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: #ffffff;
+      text-decoration: none;
+      letter-spacing: 0.01em;
+      cursor: pointer;
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 26px;
+    }
+
+    nav a {
+      position: relative;
+      color: #cbd5e1;
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: color 0.25s ease;
+      cursor: pointer;
+    }
+
+    nav a:hover,
+    nav a.active {
+      color: #60a5fa;
+    }
+
+    nav a:not(.nav-cta)::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: -6px;
+      width: 0;
+      height: 2px;
+      background: #60a5fa;
+      border-radius: 2px;
+      transition: width 0.25s ease;
+    }
+
+    nav a:not(.nav-cta).active::after,
+    nav a:not(.nav-cta):hover::after {
+      width: 100%;
+    }
+
+    .nav-cta {
+      padding: 8px 18px;
+      border-radius: 999px;
+      background: rgba(59, 130, 246, 0.18);
+      border: 1px solid rgba(96, 165, 250, 0.45);
+      color: #f8fafc !important;
+      font-size: 0.85rem;
+      font-weight: 600;
+      transition: background 0.25s ease, border-color 0.25s ease, transform 0.2s ease;
+    }
+
+    .nav-cta:hover,
+    .nav-cta.active {
+      background: rgba(59, 130, 246, 0.38);
+      border-color: #60a5fa;
+      transform: translateY(-1px);
+    }
+
+    /* === SISTEM HALAMAN & TRANSISI MULUS === */
+    .pages-wrapper {
+      position: relative;
+      z-index: 1;
+      flex: 1;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .page-section {
+      display: none;
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1), transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+      width: 100%;
+      min-height: calc(100vh - 70px);
+    }
+
+    .page-section.is-visible {
+      display: block;
+    }
+
+    .page-section.is-active {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* === HALAMAN 1: BERANDA === */
+    .hero-section {
+      width: 100%;
+      max-width: 1360px;
+      min-height: calc(100vh - 70px);
+      margin: 0 auto;
+      padding: 84px 32px 0;
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 32px;
+      align-items: center;
+    }
+
+    .hero-greeting {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      padding-bottom: 40px;
+    }
+
+    .greeting-tag {
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: #60a5fa;
+      letter-spacing: 0.04em;
+    }
+
+    .typing-heading {
+      font-size: clamp(2rem, 4.2vw, 3.3rem);
+      font-weight: 700;
+      line-height: 1.25;
+      color: #ffffff;
+      min-height: 2.5em;
+    }
+
+    .typing-cursor {
+      display: inline-block;
+      width: 3px;
+      height: 0.9em;
+      background-color: #60a5fa;
+      margin-left: 4px;
+      vertical-align: -0.1em;
+      animation: blink 0.8s infinite;
+    }
+
+    @keyframes blink {
+      0%, 49% { opacity: 1; }
+      50%, 100% { opacity: 0; }
+    }
+
+    .hero-subtext {
+      font-size: 1rem;
+      line-height: 1.7;
+      color: #cbd5e1;
+      max-width: 520px;
+      font-weight: 400;
+    }
+
+    /* Foto besar & press ke bawah tanpa celah */
+    .photo-wrapper {
+      display: flex;
+      justify-content: center;
+      align-items: flex-end;
+      height: 100%;
+      align-self: end;
+      line-height: 0;
+    }
+
+    .hover-stage {
+      position: relative;
+      width: 100%;
+      height: calc(100vh - 84px);
+      overflow: hidden;
+      cursor: none;
+      border: none;
+      box-shadow: none;
+      background: transparent;
+      display: block;
+    }
+
+    .hover-stage img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      object-position: center bottom;
+      user-select: none;
+      -webkit-user-drag: none;
+      pointer-events: none;
+      display: block;
+      filter: drop-shadow(0 0 28px rgba(56, 189, 248, 0.28)) drop-shadow(0 18px 24px rgba(0, 0, 0, 0.5));
+    }
+
+    .img-suit {
+      opacity: 0;
+      transition: opacity 0.2s ease;
+      -webkit-mask-image: radial-gradient(circle 45px at -200px -200px, #000 0%, #000 60%, transparent 100%);
+      mask-image: radial-gradient(circle 45px at -200px -200px, #000 0%, #000 60%, transparent 100%);
+    }
+
+    .hover-stage.active .img-suit {
+      opacity: 1;
+    }
+
+    .cursor-ring {
+      position: absolute;
+      width: 90px;
+      height: 90px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(96, 165, 250, 0.8);
+      box-shadow: 0 0 14px rgba(59, 130, 246, 0.45);
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.2s ease;
+      z-index: 3;
+    }
+
+    .hover-stage.active .cursor-ring {
+      opacity: 1;
+    }
+
+    /* === WADAH UMUM HALAMAN TENTANG / KARYA / PENGALAMAN / KONTAK === */
+    .content-container {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 120px 32px 64px;
+    }
+
+    .section-eyebrow {
+      font-size: 0.8rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: #60a5fa;
+      font-weight: 600;
+      margin-bottom: 8px;
+      display: inline-block;
+    }
+
+    .section-title {
+      font-size: clamp(1.8rem, 3.2vw, 2.5rem);
+      font-weight: 700;
+      color: #ffffff;
+      margin-bottom: 14px;
+    }
+
+    .section-desc {
+      font-size: 0.98rem;
+      color: #cbd5e1;
+      max-width: 680px;
+      line-height: 1.75;
+      margin-bottom: 36px;
+    }
+
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 24px;
+    }
+
+    .glass-card {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(147, 197, 253, 0.16);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-radius: 16px;
+      padding: 26px;
+      transition: transform 0.25s ease, border-color 0.25s ease;
+    }
+
+    .glass-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(96, 165, 250, 0.45);
+    }
+
+    .glass-card h3 {
+      font-size: 1.12rem;
+      color: #ffffff;
+      margin-bottom: 8px;
+      font-weight: 600;
+    }
+
+    .glass-card p {
+      font-size: 0.9rem;
+      color: #cbd5e1;
+      line-height: 1.65;
+    }
+
+    /* Kartu link (Pengalaman AW Design & Halaman Kontak) */
+    .contact-card {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      text-decoration: none;
+      color: inherit;
+      cursor: pointer;
+    }
+
+    .contact-hint {
+      margin-top: auto;
+      padding-top: 8px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: #60a5fa;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* === HALAMAN PENGALAMAN (3 KELOMPOK VISUAL) === */
+    .exp-group {
+      margin-bottom: 44px;
+    }
+
+    .exp-group:last-child {
+      margin-bottom: 0;
+    }
+
+    .exp-card {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .exp-card-link {
+      cursor: pointer;
+    }
+
+    .exp-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .exp-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .exp-tag {
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: #93c5fd;
+      background: rgba(59, 130, 246, 0.14);
+      border: 1px solid rgba(96, 165, 250, 0.3);
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
+    .exp-year {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: #60a5fa;
+      white-space: nowrap;
+    }
+
+    .exp-link-hint {
+      margin-top: auto;
+      padding-top: 6px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: #60a5fa;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* === FILTER & GRID KARYA === */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 28px;
+    }
+
+    .filter-btn {
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: #cbd5e1;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(147, 197, 253, 0.2);
+      padding: 8px 18px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    .filter-btn:hover,
+    .filter-btn.active {
+      background: rgba(59, 130, 246, 0.35);
+      border-color: #60a5fa;
+      color: #ffffff;
+    }
+
+    .portfolio-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 24px;
+    }
+
+    .work-card {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(147, 197, 253, 0.16);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-radius: 16px;
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform 0.25s ease, border-color 0.25s ease;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .work-card:hover {
+      transform: translateY(-5px);
+      border-color: rgba(96, 165, 250, 0.55);
+    }
+
+    .work-thumb {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      background: rgba(4, 11, 24, 0.65);
+      overflow: hidden;
+    }
+
+    .work-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.35s ease;
+    }
+
+    .work-card:hover .work-thumb img {
+      transform: scale(1.05);
+    }
+
+    .work-badge {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      background: rgba(4, 11, 24, 0.78);
+      border: 1px solid rgba(96, 165, 250, 0.35);
+      backdrop-filter: blur(8px);
+      color: #93c5fd;
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      z-index: 2;
+    }
+
+    .work-info {
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .work-info h3 {
+      font-size: 1rem;
+      font-weight: 600;
+      color: #ffffff;
+      line-height: 1.4;
+    }
+
+    .work-info p {
+      font-size: 0.84rem;
+      color: #cbd5e1;
+      line-height: 1.6;
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    /* === MODAL LIGHTBOX KARYA === */
+    .work-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(4, 11, 24, 0.85);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+
+    .work-modal.open {
+      display: flex;
+    }
+
+    .modal-box {
+      background: linear-gradient(145deg, rgba(10, 37, 64, 0.96), rgba(4, 11, 24, 0.98));
+      border: 1px solid rgba(147, 197, 253, 0.28);
+      border-radius: 20px;
+      max-width: 920px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 28px;
+      position: relative;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6);
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 16px;
+      right: 20px;
+      background: none;
+      border: none;
+      color: #cbd5e1;
+      font-size: 2rem;
+      line-height: 1;
+      cursor: pointer;
+      transition: color 0.2s ease;
+    }
+
+    .modal-close:hover {
+      color: #60a5fa;
+    }
+
+    .modal-images {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+      margin-bottom: 20px;
+      margin-top: 10px;
+    }
+
+    .modal-images img {
+      width: 100%;
+      max-height: 55vh;
+      object-fit: contain;
+      background: rgba(4, 11, 24, 0.7);
+      border: 1px solid rgba(147, 197, 253, 0.16);
+      border-radius: 12px;
+      padding: 6px;
+    }
+
+    .modal-meta {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: #60a5fa;
+      background: rgba(59, 130, 246, 0.16);
+      border: 1px solid rgba(96, 165, 250, 0.35);
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .modal-title {
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: #ffffff;
+      margin-bottom: 8px;
+    }
+
+    .modal-desc {
+      font-size: 0.92rem;
+      color: #cbd5e1;
+      line-height: 1.75;
+    }
+
+    /* === HALAMAN TENTANG SAYA (5 BAGIAN UTAMA) === */
+    .about-block {
+      margin-bottom: 52px;
+    }
+
+    .about-block:last-child {
+      margin-bottom: 0;
+    }
+
+    .block-heading {
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: #ffffff;
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .block-heading::before {
+      content: '';
+      width: 4px;
+      height: 20px;
+      border-radius: 4px;
+      background: #60a5fa;
+      display: inline-block;
+    }
+
+    /* 1. Profil Singkat */
+    .profile-card {
+      display: grid;
+      grid-template-columns: 200px 1fr;
+      gap: 32px;
+      align-items: center;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(147, 197, 253, 0.16);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-radius: 20px;
+      padding: 32px;
+    }
+
+    .profile-avatar {
+      width: 200px;
+      height: 220px;
+      border-radius: 18px;
+      overflow: hidden;
+      background: radial-gradient(circle at 50% 40%, rgba(56, 189, 248, 0.25), rgba(4, 11, 24, 0.6));
+      border: 1px solid rgba(96, 165, 250, 0.3);
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+    }
+
+    .profile-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+    }
+
+    .profile-text h3 {
+      font-size: 1.45rem;
+      font-weight: 700;
+      color: #ffffff;
+      margin-bottom: 6px;
+    }
+
+    .profile-role {
+      display: inline-block;
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: #60a5fa;
+      margin-bottom: 14px;
+    }
+
+    .profile-text p {
+      font-size: 0.95rem;
+      line-height: 1.8;
+      color: #cbd5e1;
+    }
+
+    /* 2. Informasi Pribadi */
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 18px;
+    }
+
+    .info-item {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(147, 197, 253, 0.14);
+      border-radius: 14px;
+      padding: 18px 20px;
+    }
+
+    .info-item.full-width {
+      grid-column: 1 / -1;
+    }
+
+    .info-label {
+      display: block;
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: #93c5fd;
+      margin-bottom: 6px;
+    }
+
+    .info-value {
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: #f8fafc;
+      line-height: 1.5;
+    }
+
+    /* 3. Timeline Pendidikan */
+    .timeline {
+      position: relative;
+      padding-left: 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+    }
+
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 7px;
+      top: 6px;
+      bottom: 6px;
+      width: 2px;
+      background: rgba(96, 165, 250, 0.35);
+    }
+
+    .timeline-item {
+      position: relative;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(147, 197, 253, 0.14);
+      border-radius: 14px;
+      padding: 20px 24px;
+    }
+
+    .timeline-item::before {
+      content: '';
+      position: absolute;
+      left: -26px;
+      top: 24px;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: #60a5fa;
+      box-shadow: 0 0 12px rgba(96, 165, 250, 0.8);
+    }
+
+    .timeline-year {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: #60a5fa;
+      background: rgba(59, 130, 246, 0.14);
+      border: 1px solid rgba(96, 165, 250, 0.3);
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .timeline-item h4 {
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: #ffffff;
+      margin-bottom: 4px;
+    }
+
+    .timeline-item p {
+      font-size: 0.9rem;
+      color: #cbd5e1;
+      line-height: 1.6;
+    }
+
+    /* 4. Keahlian (Skills) */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 24px;
+    }
+
+    .skill-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .skill-tag {
+      font-size: 0.84rem;
+      font-weight: 500;
+      color: #e2e8f0;
+      background: rgba(59, 130, 246, 0.12);
+      border: 1px solid rgba(147, 197, 253, 0.22);
+      padding: 7px 14px;
+      border-radius: 999px;
+      transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .skill-tag:hover {
+      background: rgba(59, 130, 246, 0.28);
+      border-color: #60a5fa;
+    }
+
+    /* Tombol interaktif Cisco Packet Tracer */
+    .skill-tag-interactive {
+      font-family: inherit;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(59, 130, 246, 0.18);
+      border: 1px solid rgba(96, 165, 250, 0.45);
+      color: #ffffff;
+    }
+
+    .skill-tag-interactive .chevron {
+      display: inline-block;
+      font-size: 0.72rem;
+      transition: transform 0.25s ease;
+    }
+
+    .skill-tag-interactive.open .chevron {
+      transform: rotate(180deg);
+    }
+
+    /* Panel detail keahlian Cisco (muncul saat diklik) */
+    .cisco-details {
+      max-height: 0;
+      opacity: 0;
+      overflow: hidden;
+      margin-top: 0;
+      background: rgba(4, 11, 24, 0.48);
+      border: 1px solid rgba(96, 165, 250, 0);
+      border-radius: 12px;
+      padding: 0 18px;
+      transition: max-height 0.35s ease, opacity 0.3s ease, margin-top 0.3s ease, padding 0.3s ease, border-color 0.3s ease;
+    }
+
+    .cisco-details.open {
+      max-height: 320px;
+      opacity: 1;
+      margin-top: 16px;
+      padding: 16px 18px;
+      border-color: rgba(96, 165, 250, 0.3);
+    }
+
+    .cisco-details-title {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #60a5fa;
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+
+    .cisco-list {
+      list-style: none;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 8px 16px;
+    }
+
+    .cisco-list li {
+      font-size: 0.84rem;
+      color: #e2e8f0;
+      position: relative;
+      padding-left: 16px;
+    }
+
+    .cisco-list li::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 8px;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #60a5fa;
+    }
+
+    /* 5. Software yang Dikuasai */
+    .software-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 18px;
+    }
+
+    .software-card {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(147, 197, 253, 0.14);
+      border-radius: 14px;
+      padding: 20px;
+    }
+
+    .software-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .software-name {
+      font-size: 0.96rem;
+      font-weight: 600;
+      color: #ffffff;
+    }
+
+    .software-level {
+      font-size: 0.74rem;
+      font-weight: 500;
+      color: #60a5fa;
+      background: rgba(59, 130, 246, 0.14);
+      padding: 3px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .progress-bar {
+      width: 100%;
+      height: 7px;
+      background: rgba(147, 197, 253, 0.12);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #3b82f6, #60a5fa);
+    }
+
+    /* === FOOTER === */
+    footer {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      background: rgba(4, 11, 24, 0.65);
+      border-top: 1px solid rgba(147, 197, 253, 0.14);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+
+    .footer-inner {
+      max-width: 1360px;
+      margin: 0 auto;
+      padding: 22px 32px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      font-size: 0.85rem;
+      color: #94a3b8;
+    }
+
+    .footer-links {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .footer-links a {
+      color: #cbd5e1;
+      text-decoration: none;
+      transition: color 0.2s ease;
+    }
+
+    .footer-links a:hover {
+      color: #60a5fa;
+    }
+
+    /* Responsif untuk layar kecil / HP */
+    @media (max-width: 960px) {
+      .nav-inner {
+        padding: 14px 20px;
+      }
+
+      nav {
+        gap: 14px;
+      }
+
+      nav a:not(.nav-cta) {
+        display: none;
+      }
+
+      .hero-section {
+        grid-template-columns: 1fr;
+        text-align: center;
+        padding: 104px 20px 0;
+        gap: 12px;
+      }
+
+      .hero-greeting {
+        align-items: center;
+        padding-bottom: 12px;
+      }
+
+      .hover-stage {
+        height: 55vh;
+        cursor: auto;
+      }
+
+      .content-container {
+        padding: 104px 20px 48px;
+      }
+
+      .footer-inner {
+        flex-direction: column;
+        text-align: center;
+        padding: 20px;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .profile-card {
+        grid-template-columns: 1fr;
+        text-align: center;
+        justify-items: center;
+        padding: 24px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Background partikel bergerak -->
+  <canvas id="particles"></canvas>
+
+  <!-- HEADER -->
+  <header>
+    <div class="nav-inner">
+      <a href="#beranda" class="brand" data-page="beranda">Achmad Angga Chalwani</a>
+      <nav>
+        <a href="#beranda" data-page="beranda" class="active">Beranda</a>
+        <a href="#tentang" data-page="tentang">Tentang</a>
+        <a href="#karya" data-page="karya">Karya</a>
+        <a href="#pengalaman" data-page="pengalaman">Pengalaman</a>
+        <a href="#kontak" data-page="kontak" class="nav-cta">Hubungi Saya</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- WADAH SEMUA HALAMAN -->
+  <div class="pages-wrapper">
+
+    <!-- 1. HALAMAN BERANDA -->
+    <section class="page-section is-visible is-active" id="page-beranda">
+      <main class="hero-section">
+        <div class="hero-greeting">
+          <span class="greeting-tag">Selamat datang di portofolio saya</span>
+          <h1 class="typing-heading">
+            <span id="typingText"></span><span class="typing-cursor"></span>
+          </h1>
+          <p class="hero-subtext">
+            Saya seorang Graphic Designer dan UI/UX Designer yang berfokus menciptakan desain visual yang rapi, fungsional, dan berkesan.
+          </p>
+        </div>
+
+        <div class="photo-wrapper">
+          <div class="hover-stage" id="hoverStage">
+            <img src="abu.png" alt="Achmad Angga Chalwani - Baju Abu" class="img-casual" />
+            <img src="jas.png" alt="Achmad Angga Chalwani - Jas Hitam" class="img-suit" id="suitImg" />
+            <div class="cursor-ring" id="cursorRing"></div>
+          </div>
+        </div>
+      </main>
+    </section>
+
+    <!-- 2. HALAMAN TENTANG -->
+    <section class="page-section" id="page-tentang">
+      <div class="content-container">
+        <span class="section-eyebrow">Profil & Keahlian</span>
+        <h2 class="section-title">Tentang Saya</h2>
+
+        <!-- 1. Profil Singkat -->
+        <div class="about-block">
+          <div class="profile-card">
+            <div class="profile-avatar">
+              <img src="jas.png" alt="Achmad Angga Chalwani" />
+            </div>
+            <div class="profile-text">
+              <h3>Achmad Angga Chalwani</h3>
+              <span class="profile-role">Graphic Designer & UI/UX Designer</span>
+              <p>
+                "Saya Achmad Angga Chalwani, seorang mahasiswa Teknologi Informasi yang memiliki ketertarikan besar pada dunia desain grafis dan UI/UX Design. Saya senang menggabungkan kreativitas dan teknologi untuk menciptakan karya visual yang menarik, fungsional, dan memiliki nilai guna."
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2. Informasi Pribadi -->
+        <div class="about-block">
+          <h3 class="block-heading">Informasi Pribadi</h3>
+          <div class="info-grid">
+            <div class="info-item">
+              <span class="info-label">Nama Lengkap</span>
+              <span class="info-value">Achmad Angga Chalwani</span>
+            </div>
+            <div class="info-item">
+              <span class="info-label">Pendidikan</span>
+              <span class="info-value">S1 Teknologi Informasi</span>
+            </div>
+            <div class="info-item">
+              <span class="info-label">Universitas</span>
+              <span class="info-value">UIN Walisongo Semarang</span>
+            </div>
+            <div class="info-item">
+              <span class="info-label">Status</span>
+              <span class="info-value">Mahasiswa</span>
+            </div>
+            <div class="info-item full-width">
+              <span class="info-label">Domisili</span>
+              <span class="info-value">Jl. Prof. Dr. Hamka, Kelurahan Tambakaji, Kecamatan Ngaliyan, Kota Semarang, Jawa Tengah 50185</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3. Pendidikan -->
+        <div class="about-block">
+          <h3 class="block-heading">Pendidikan</h3>
+          <div class="timeline">
+            <div class="timeline-item">
+              <span class="timeline-year">2025 – Sekarang</span>
+              <h4>S1 Teknologi Informasi</h4>
+              <p>UIN Walisongo Semarang</p>
+            </div>
+            <div class="timeline-item">
+              <span class="timeline-year">2022 – 2025</span>
+              <h4>MA Islamiyah Senori</h4>
+              <p>Pendidikan Menengah Atas</p>
+            </div>
+            <div class="timeline-item">
+              <span class="timeline-year">Pengalaman Tambahan</span>
+              <h4>Prodistik Institut Teknologi Sepuluh Nopember (ITS)</h4>
+              <p>Bidang Desain Grafis</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4. Keahlian (Skills) -->
+        <div class="about-block">
+          <h3 class="block-heading">Keahlian</h3>
+          <div class="skills-grid">
+            <div class="glass-card">
+              <h3>Design Skills</h3>
+              <div class="skill-tags">
+                <span class="skill-tag">Graphic Design</span>
+                <span class="skill-tag">UI/UX Design</span>
+                <span class="skill-tag">Layout Design</span>
+                <span class="skill-tag">Typography</span>
+                <span class="skill-tag">Branding & Identity</span>
+                <span class="skill-tag">Social Media Design</span>
+                <span class="skill-tag">Digital Invitation Design</span>
+              </div>
+            </div>
+            <div class="glass-card">
+              <h3>Technical Skills</h3>
+              <div class="skill-tags">
+                <span class="skill-tag">HTML & CSS</span>
+                <span class="skill-tag">Basic JavaScript</span>
+                <span class="skill-tag">Database Management (MySQL)</span>
+                <span class="skill-tag">Basic Programming (Python)</span>
+                <span class="skill-tag">Computer Networking</span>
+                <button type="button" class="skill-tag skill-tag-interactive" id="ciscoToggle" aria-expanded="false">
+                  Network Simulation (Cisco Packet Tracer)
+                  <span class="chevron">&#9662;</span>
+                </button>
+              </div>
+              <div class="cisco-details" id="ciscoDetails">
+                <div class="cisco-details-title">Keahlian di Cisco Packet Tracer</div>
+                <ul class="cisco-list">
+                  <li>Network Topology Design</li>
+                  <li>IP Address Configuration</li>
+                  <li>VLAN Configuration</li>
+                  <li>Switch & Router Configuration</li>
+                  <li>Network Connectivity Testing</li>
+                  <li>Basic Network Troubleshooting</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 5. Software yang Dikuasai (Urut Abjad A-Z) -->
+        <div class="about-block">
+          <h3 class="block-heading">Software yang Dikuasai</h3>
+          <div class="software-grid">
+            <div class="software-card">
+              <div class="software-top">
+                <span class="software-name">Adobe Illustrator</span>
+                <span class="software-level">Intermediate</span>
+              </div>
+              <div class="progress-bar"><div class="progress-fill" style="width: 75%;"></div></div>
+            </div>
+            <div class="software-card">
+              <div class="software-top">
+                <span class="software-name">Adobe Photoshop</span>
+                <span class="software-level">Advanced</span>
+              </div>
+              <div class="progress-bar"><div class="progress-fill" style="width: 90%;"></div></div>
+            </div>
+            <div class="software-card">
+              <div class="software-top">
+                <span class="software-name">After Effects</span>
+                <span class="software-level">Intermediate</span>
+              </div>
+              <div class="progress-bar"><div class="progress-fill" style="width: 70%;"></div></div>
+            </div>
+            <div class="software-card">
+              <div class="software-top">
+                <span class="software-name">Articulate Storyline</span>
+                <span class="software-level">Advanced</span>
+              </div>
+              <div class="progress-bar"><div class="progress-fill" style="width: 85%;"></div></div>
+            </div>
+            <div class="software-card">
+              <div class="software-top">
+                <span class="software-name">Canva</span>
+                <span class="software-level">Advanced</span>
+              </div>
+              <div class="progress-bar"><div class="progress-fill" style="width: 90%;"></div></div>
+            </div>
+            <div class="software-card">
+              <div class="software-top">
+                <span class="software-name">Cisco Packet Tracer</span>
+                <span class="software-level">Intermediate</span>
+              </div>
+              <div class="progress-bar"><div class="progress-fill" style="width: 75%;"></div></div>
+            </div>
+            <div class="software-card">
+              <div class="software-top">
+                <span class="software-name">CorelDraw</span>
+                <span class="software-level">Advanced</span>
+              </div>
+              <div class="progress-bar"><div class="progress-fill" style="width: 85%;"></div></div>
+            </div>
+            <div class="software-card">
+              <div class="software-top">
+                <span class="software-name">Figma</span>
+                <span class="software-level">Advanced</span>
+              </div>
+              <div class="progress-bar"><div class="progress-fill" style="width: 85%;"></div></div>
+            </div>
+            <div class="software-card">
+              <div class="software-top">
+                <span class="software-name">VS Code</span>
+                <span class="software-level">Intermediate</span>
+              </div>
+              <div class="progress-bar"><div class="progress-fill" style="width: 70%;"></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. HALAMAN KARYA -->
+    <section class="page-section" id="page-karya">
+      <div class="content-container">
+        <span class="section-eyebrow">Portofolio Pilihan</span>
+        <h2 class="section-title">Karya Saya</h2>
+        <p class="section-desc">
+          Koleksi karya desain logo & identitas visual, poster, manipulasi foto, serta konten media sosial. Klik kartu untuk melihat detail dan perbandingan gambar.
+        </p>
+
+        <div class="filter-bar">
+          <button type="button" class="filter-btn active" data-filter="all">Semua (13)</button>
+          <button type="button" class="filter-btn" data-filter="uiux">UI/UX (1)</button>
+          <button type="button" class="filter-btn" data-filter="logo">Logo & Brand (5)</button>
+          <button type="button" class="filter-btn" data-filter="poster">Poster (4)</button>
+          <button type="button" class="filter-btn" data-filter="manipulasi">Manipulasi Foto (2)</button>
+          <button type="button" class="filter-btn" data-filter="socmed">Social Media (1)</button>
+        </div>
+
+        <div class="portfolio-grid" id="portfolioGrid"></div>
+      </div>
+    </section>
+
+    <!-- 4. HALAMAN PENGALAMAN -->
+    <section class="page-section" id="page-pengalaman">
+      <div class="content-container">
+        <span class="section-eyebrow">Perjalanan & Kredibilitas</span>
+        <h2 class="section-title">Pengalaman & Sertifikasi</h2>
+        <p class="section-desc">
+          Rangkuman perjalanan saya mulai dari kepemimpinan organisasi, pengalaman kreatif & kepanitiaan, hingga pengembangan bisnis serta proyek teknologi informasi.
+        </p>
+
+        <!-- Kelompok 1: Leadership & Organization -->
+        <div class="exp-group">
+          <h3 class="block-heading">Leadership & Organization</h3>
+          <div class="card-grid">
+            <div class="glass-card exp-card">
+              <div class="exp-meta">
+                <div class="exp-tags">
+                  <span class="exp-tag">Leadership</span>
+                </div>
+                <span class="exp-year">2024–2025</span>
+              </div>
+              <h3>Pradana Dewan Ambalan Sunan Kalijaga – Dewi Roso Wulan</h3>
+              <p>Memimpin dan mengoordinasikan kegiatan Dewan Ambalan, mengelola pelaksanaan program kerja, serta membangun kerja sama dan tanggung jawab antaranggota organisasi.</p>
+            </div>
+            <div class="glass-card exp-card">
+              <div class="exp-meta">
+                <div class="exp-tags">
+                  <span class="exp-tag">Editorial Design</span>
+                </div>
+                <span class="exp-year">2024–2025</span>
+              </div>
+              <h3>Layouter Redaksi PIJAR EMAS</h3>
+              <p>Bertanggung jawab dalam mengatur tata letak publikasi redaksi, mengolah elemen visual, serta memastikan penyajian informasi memiliki komposisi yang menarik dan mudah dibaca.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Kelompok 2: Creative & Professional Experience -->
+        <div class="exp-group">
+          <h3 class="block-heading">Creative & Professional Experience</h3>
+          <div class="card-grid">
+            <div class="glass-card exp-card">
+              <div class="exp-meta">
+                <div class="exp-tags">
+                  <span class="exp-tag">Event Committee</span>
+                </div>
+                <span class="exp-year">2025</span>
+              </div>
+              <h3>Sie Dekdok – RONGGOLAWE FUTSAL CUP</h3>
+              <p>Berkontribusi dalam tim dekorasi dan dokumentasi untuk mendukung kebutuhan visual serta mengabadikan rangkaian kegiatan kompetisi futsal.</p>
+            </div>
+            <div class="glass-card exp-card">
+              <div class="exp-meta">
+                <div class="exp-tags">
+                  <span class="exp-tag">Event Committee</span>
+                </div>
+                <span class="exp-year">2026</span>
+              </div>
+              <h3>Sie Dekdok – MONITOR (Masa Orientasi Teknologi Informasi)</h3>
+              <p>Terlibat dalam tim dekorasi dan dokumentasi kegiatan orientasi mahasiswa Teknologi Informasi, termasuk mendukung kebutuhan visual dan dokumentasi acara.</p>
+            </div>
+            <div class="glass-card exp-card">
+              <div class="exp-meta">
+                <div class="exp-tags">
+                  <span class="exp-tag">Freelance</span>
+                </div>
+              </div>
+              <h3>Freelance Graphic Designer</h3>
+              <p>Menerima dan mengerjakan berbagai pesanan desain secara mandiri, mulai dari memahami kebutuhan pelanggan, mengembangkan konsep kreatif, hingga menghasilkan karya visual sesuai permintaan.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Kelompok 3: Projects & Entrepreneurship -->
+        <div class="exp-group">
+          <h3 class="block-heading">Projects & Entrepreneurship</h3>
+          <div class="card-grid">
+            <a href="https://aw-design.infinityfreeapp.com/?i=1" target="_blank" rel="noopener noreferrer" class="glass-card exp-card exp-card-link">
+              <div class="exp-meta">
+                <div class="exp-tags">
+                  <span class="exp-tag">Entrepreneurship</span>
+                  <span class="exp-tag">Web Development</span>
+                  <span class="exp-tag">Personal Business</span>
+                </div>
+              </div>
+              <h3>Founder & Website Developer – AW Design</h3>
+              <p>Membangun bisnis jasa desain AW Design serta merancang dan mengembangkan website pribadi sebagai media promosi, pengenalan layanan, dan portofolio digital.</p>
+              <span class="exp-link-hint">Kunjungi Website AW Design &rarr;</span>
+            </a>
+            <div class="glass-card exp-card">
+              <div class="exp-meta">
+                <div class="exp-tags">
+                  <span class="exp-tag">Academic Projects</span>
+                </div>
+              </div>
+              <h3>Information Technology Projects</h3>
+              <p>Mengembangkan berbagai proyek akademik di bidang Teknologi Informasi, meliputi pengembangan website, perancangan database, pemrograman dasar, dan simulasi jaringan komputer menggunakan Cisco Packet Tracer.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. HALAMAN HUBUNGI SAYA -->
+    <section class="page-section" id="page-kontak">
+      <div class="content-container">
+        <span class="section-eyebrow">Kolaborasi</span>
+        <h2 class="section-title">Hubungi Saya</h2>
+        <p class="section-desc">
+          Tertarik berdiskusi tentang proyek desain, UI/UX, atau kerja sama? Silakan hubungi saya melalui tautan di bawah ini.
+        </p>
+        <div class="card-grid">
+          <a href="mailto:anggachalwani3@gmail.com" class="glass-card contact-card">
+            <h3>Email</h3>
+            <p>anggachalwani3@gmail.com</p>
+            <span class="contact-hint">Kirim Email &rarr;</span>
+          </a>
+          <a href="https://wa.me/6289516206099" target="_blank" rel="noopener noreferrer" class="glass-card contact-card">
+            <h3>WhatsApp</h3>
+            <p>089516206099</p>
+            <span class="contact-hint">Chat via WhatsApp &rarr;</span>
+          </a>
+          <a href="https://www.linkedin.com/in/achmad-angga-chalwani-7b2a46392?utm_source=share_via&utm_content=profile&utm_medium=member_android" target="_blank" rel="noopener noreferrer" class="glass-card contact-card">
+            <h3>LinkedIn</h3>
+            <p>Achmad Angga Chalwani</p>
+            <span class="contact-hint">Lihat Profil LinkedIn &rarr;</span>
+          </a>
+          <a href="https://www.instagram.com/_angga_wni?evlk=Ymt2ZWIxaGNjb3Fo" target="_blank" rel="noopener noreferrer" class="glass-card contact-card">
+            <h3>Instagram</h3>
+            <p>@_angga_wni</p>
+            <span class="contact-hint">Kunjungi Instagram &rarr;</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- MODAL LIGHTBOX KARYA -->
+  <div class="work-modal" id="workModal">
+    <div class="modal-box">
+      <button type="button" class="modal-close" id="modalClose">&times;</button>
+      <span class="modal-meta" id="modalLabel"></span>
+      <h3 class="modal-title" id="modalTitle"></h3>
+      <div class="modal-images" id="modalImages"></div>
+      <p class="modal-desc" id="modalDesc"></p>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-inner">
+      <div>&copy; 2026 <strong>Achmad Angga Chalwani</strong>. All rights reserved.</div>
+      <div class="footer-links">
+        <a href="mailto:anggachalwani3@gmail.com">Email</a>
+        <a href="https://www.linkedin.com/in/achmad-angga-chalwani-7b2a46392?utm_source=share_via&utm_content=profile&utm_medium=member_android" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a href="https://wa.me/6289516206099" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+        <a href="https://www.instagram.com/_angga_wni?evlk=Ymt2ZWIxaGNjb3Fo" target="_blank" rel="noopener noreferrer">Instagram</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // === 1. Navigasi Halaman dengan Transisi Mulus ===
+    const navTriggers = document.querySelectorAll('[data-page]');
+    const pages = document.querySelectorAll('.page-section');
+    const navLinks = document.querySelectorAll('header nav a');
+    let currentPageId = 'beranda';
+    let isTransitioning = false;
+
+    function switchPage(targetId) {
+      if (targetId === currentPageId || isTransitioning) return;
+      const oldPage = document.getElementById(`page-${currentPageId}`);
+      const newPage = document.getElementById(`page-${targetId}`);
+      if (!newPage) return;
+
+      isTransitioning = true;
+
+      navLinks.forEach((link) => {
+        link.classList.toggle('active', link.dataset.page === targetId);
+      });
+
+      oldPage.classList.remove('is-active');
+
+      setTimeout(() => {
+        oldPage.classList.remove('is-visible');
+        newPage.classList.add('is-visible');
+        window.scrollTo({ top: 0, behavior: 'instant' });
+
+        void newPage.offsetWidth;
+        newPage.classList.add('is-active');
+
+        currentPageId = targetId;
+        isTransitioning = false;
+      }, 320);
+    }
+
+    navTriggers.forEach((el) => {
+      el.addEventListener('click', (e) => {
+        e.preventDefault();
+        switchPage(el.dataset.page);
+      });
+    });
+
+    // === 2. Interaksi Dropdown Keahlian Cisco Packet Tracer ===
+    const ciscoToggle = document.getElementById('ciscoToggle');
+    const ciscoDetails = document.getElementById('ciscoDetails');
+
+    if (ciscoToggle && ciscoDetails) {
+      ciscoToggle.addEventListener('click', () => {
+        const isOpen = ciscoDetails.classList.toggle('open');
+        ciscoToggle.classList.toggle('open', isOpen);
+        ciscoToggle.setAttribute('aria-expanded', isOpen);
+      });
+    }
+
+    // === 3. Data & Render Halaman Karya ===
+    const works = [
+      // Kategori: UI/UX
+      {
+        title: "Desain UI/UX Aplikasi MAPAN",
+        category: "uiux",
+        label: "UI/UX • Figma",
+        desc: "Perancangan antarmuka dan prototipe aplikasi Manajemen & Analisis Prediksi Agri Nusantara (MAPAN) di Figma. Klik untuk membuka file desain.",
+        images: ["image_63bed7.png"],
+        link: "https://www.figma.com/design/hiJkR8HlOLoUpNHdligBBB/apk-mapan?node-id=0-1&t=stsmJlwglNg5lkUB-1"
+      },
+      // Kategori: Poster
+      {
+        title: "Poster PMI Donor Darah",
+        category: "poster",
+        label: "Poster",
+        desc: "Desain poster kampanye sosial untuk kegiatan donor darah Palang Merah Indonesia (PMI).",
+        images: ["poster_young donor, lifesaving heroes.jpg"]
+      },
+      {
+        title: "Poster & Mockup Billboard — Kaisar Alekhito",
+        category: "poster",
+        label: "Poster & Mockup",
+        desc: "Manipulasi foto bergaya surreal/collage dengan efek warp pada wajah dan tekstur grain, memadukan tipografi script & serif bold berwarna kuning-oranye di atas latar merah marun.",
+        images: ["ggg.jpg", "ff hayuk.jpg"]
+      },
+      {
+        title: "The Amazing Spider-Man vs Godzilla",
+        category: "poster",
+        label: "Poster Manipulasi",
+        desc: "Digital compositing yang memadukan siluet Spider-Man berhadapan dengan Godzilla di atas lanskap kota malam hari dengan efek pencahayaan rim light dramatis.",
+        images: ["poster spd.jpg"]
+      },
+      {
+        title: "Poster — Misteri Lawang Sewu",
+        category: "poster",
+        label: "Poster",
+        desc: "Digital compositing bernuansa horor dan misterius dengan latar Lawang Sewu di bawah langit mendung gelap, siluet pohon kering, serta subjek pemegang obor sebagai point of interest.",
+        images: ["poster horor.jpg"]
+      },
+
+      // Kategori: Logo & Brand
+      {
+        title: "Dies Natalis ke-25 Univ. Trunojoyo Madura",
+        category: "logo",
+        label: "Logo",
+        desc: "Karya lomba desain logo peringatan Dies Natalis ke-25 Universitas Trunojoyo Madura (terdiri dari versi vertikal lengkap, logogram, dan horizontal).",
+        images: [
+          "LOGO DIES NATALIS UTM 25_PNG.png",
+          "LOGO DIES NATALIS UTM 25_LOGOGRAM_PNG.png",
+          "LOGO DIES NATALIS UTM 25_2_PNG.png"
+        ]
+      },
+      {
+        title: "100 Tahun RS St. Elisabeth Semarang",
+        category: "logo",
+        label: "Logo",
+        desc: "Karya lomba desain logo satu abad pelayanan Rumah Sakit St. Elisabeth Semarang.",
+        images: [
+          "lg 100th.png",
+          "logo 100th_.jpg",
+          "logo 100th.jpg"
+        ]
+      },
+      {
+        title: "Logo MONITOR 2026",
+        category: "logo",
+        label: "Logo",
+        desc: "Identitas visual untuk kegiatan Masa Orientasi Teknologi Informasi (MONITOR) 2026 UIN Walisongo Semarang.",
+        images: ["logo MONITOR 2026.png"]
+      },
+      {
+        title: "Logo Aplikasi PanganKita",
+        category: "logo",
+        label: "Logo & Brand",
+        desc: "Perancangan logo dan identitas visual untuk aplikasi PanganKita.",
+        images: ["LOGO APK.png"]
+      },
+      {
+        title: "HUT ke-222 Kabupaten Klaten",
+        category: "logo",
+        label: "Logo",
+        desc: "Logo lomba HUT ke-222 Kabupaten Klaten (Sahita Hamemayu Raharja) memadukan siluet air, candi, dan daun membentuk angka 222.",
+        images: ["klaten logo p.png"]
+      },
+
+      // Kategori: Manipulasi Foto
+      {
+        title: "Before & After — Edit Pas Foto Formal",
+        category: "manipulasi",
+        label: "Manipulasi Foto",
+        desc: "Penggantian latar belakang menjadi merah polos serta penyesuaian warna dan detail jas almamater menjadi jas formal hitam rapi.",
+        images: ["manipulasi_.jpg", "manipulasi.jpg"]
+      },
+      {
+        title: "Before & After — Color Grading & Lighting",
+        category: "manipulasi",
+        label: "Manipulasi Foto",
+        desc: "Penyesuaian exposure, kontras, dan tone warna hangat pada lampu jalan serta bangunan agar suasana malam terlihat lebih hidup.",
+        images: ["pstr mnpl_.jpg", "pstr mnpl.jpg"]
+      },
+
+      // Kategori: Social Media
+      {
+        title: "Twibbon MONITOR 2026",
+        category: "socmed",
+        label: "Social Media",
+        desc: "Desain twibbon bergaya bingkai feed media sosial dengan nuansa biru futuristik, wave mesh digital, dan maskot robot 3D.",
+        images: ["twibon ti 2026.png"]
+      }
+    ];
+
+    const portfolioGrid = document.getElementById('portfolioGrid');
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    const workModal = document.getElementById('workModal');
+    const modalClose = document.getElementById('modalClose');
+    const modalLabel = document.getElementById('modalLabel');
+    const modalTitle = document.getElementById('modalTitle');
+    const modalImages = document.getElementById('modalImages');
+    const modalDesc = document.getElementById('modalDesc');
+
+    function renderWorks(filter = 'all') {
+      portfolioGrid.innerHTML = '';
+      const filtered = filter === 'all' ? works : works.filter((w) => w.category === filter);
+
+      filtered.forEach((item) => {
+        const card = document.createElement('div');
+        card.className = 'work-card';
+        card.innerHTML = `
+          <div class="work-thumb">
+            <span class="work-badge">${item.label}</span>
+            <img src="${item.images[item.images.length - 1]}" alt="${item.title}" loading="lazy" />
+          </div>
+          <div class="work-info">
+            <h3>${item.title}</h3>
+            <p>${item.desc}</p>
+          </div>
+        `;
+        card.addEventListener('click', () => {
+          if (item.link) {
+            window.open(item.link, '_blank', 'noopener,noreferrer');
+          } else {
+            openWorkModal(item);
+          }
+        });
+        portfolioGrid.appendChild(card);
+      });
+    }
+
+    function openWorkModal(item) {
+      modalLabel.textContent = item.label;
+      modalTitle.textContent = item.title;
+      modalDesc.textContent = item.desc;
+      modalImages.innerHTML = item.images
+        .map((src) => `<img src="${src}" alt="${item.title}" />`)
+        .join('');
+      workModal.classList.add('open');
+    }
+
+    modalClose.addEventListener('click', () => workModal.classList.remove('open'));
+    workModal.addEventListener('click', (e) => {
+      if (e.target === workModal) workModal.classList.remove('open');
+    });
+
+    filterBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        filterBtns.forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        renderWorks(btn.dataset.filter);
+      });
+    });
+
+    renderWorks();
+
+    // === 4. Animasi Teks Mengetik (Typewriter Effect) ===
+    const phrases = [
+      'Halo, saya Achmad Angga Chalwani.',
+      'Selamat datang di website saya.',
+      'Yuk, cari informasi tentang saya.'
+    ];
+    const typingEl = document.getElementById('typingText');
+    let phraseIndex = 0;
+    let charIndex = 0;
+    let isDeleting = false;
+
+    function typeLoop() {
+      const current = phrases[phraseIndex];
+
+      if (!isDeleting) {
+        typingEl.textContent = current.slice(0, charIndex + 1);
+        charIndex++;
+        if (charIndex === current.length) {
+          isDeleting = true;
+          setTimeout(typeLoop, 1800);
+          return;
+        }
+        setTimeout(typeLoop, 65);
+      } else {
+        typingEl.textContent = current.slice(0, charIndex - 1);
+        charIndex--;
+        if (charIndex === 0) {
+          isDeleting = false;
+          phraseIndex = (phraseIndex + 1) % phrases.length;
+          setTimeout(typeLoop, 400);
+          return;
+        }
+        setTimeout(typeLoop, 35);
+      }
+    }
+    typeLoop();
+
+    // === 5. Efek Radial Hover Reveal (Radius Tetap: 45px, Presisi 1:1) ===
+    const stage = document.getElementById('hoverStage');
+    const suitImg = document.getElementById('suitImg');
+    const ring = document.getElementById('cursorRing');
+    const RADIUS = 45;
+
+    function updateReveal(clientX, clientY) {
+      const rect = stage.getBoundingClientRect();
+      const x = clientX - rect.left;
+      const y = clientY - rect.top;
+
+      const mask = `radial-gradient(circle ${RADIUS}px at ${x}px ${y}px, #000 0%, #000 60%, transparent 100%)`;
+      suitImg.style.webkitMaskImage = mask;
+      suitImg.style.maskImage = mask;
+
+      ring.style.left = `${x}px`;
+      ring.style.top = `${y}px`;
+    }
+
+    stage.addEventListener('mouseenter', () => stage.classList.add('active'));
+    stage.addEventListener('mouseleave', () => stage.classList.remove('active'));
+    stage.addEventListener('mousemove', (e) => updateReveal(e.clientX, e.clientY));
+
+    stage.addEventListener('touchstart', (e) => {
+      stage.classList.add('active');
+      updateReveal(e.touches[0].clientX, e.touches[0].clientY);
+    }, { passive: true });
+    stage.addEventListener('touchmove', (e) => {
+      updateReveal(e.touches[0].clientX, e.touches[0].clientY);
+    }, { passive: true });
+    stage.addEventListener('touchend', () => stage.classList.remove('active'));
+
+    // === 6. Animasi Partikel Halus di Background ===
+    const canvas = document.getElementById('particles');
+    const ctx = canvas.getContext('2d');
+    let width, height, particles;
+
+    function initParticles() {
+      width = canvas.width = window.innerWidth;
+      height = canvas.height = window.innerHeight;
+      const count = Math.min(60, Math.floor((width * height) / 22000));
+      particles = Array.from({ length: count }, () => ({
+        x: Math.random() * width,
+        y: Math.random() * height,
+        r: Math.random() * 2 + 0.8,
+        vx: (Math.random() - 0.5) * 0.35,
+        vy: -Math.random() * 0.45 - 0.15,
+        alpha: Math.random() * 0.5 + 0.2
+      }));
+    }
+
+    function animateParticles() {
+      ctx.clearRect(0, 0, width, height);
+      for (const p of particles) {
+        p.x += p.vx;
+        p.y += p.vy;
+
+        if (p.y < -10) {
+          p.y = height + 10;
+          p.x = Math.random() * width;
+        }
+        if (p.x < -10) p.x = width + 10;
+        if (p.x > width + 10) p.x = -10;
+
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(147, 197, 253, ${p.alpha})`;
+        ctx.fill();
+      }
+      requestAnimationFrame(animateParticles);
+    }
+
+    window.addEventListener('resize', initParticles);
+    initParticles();
+    animateParticles();
+  </script>
+</body>
+</html>
